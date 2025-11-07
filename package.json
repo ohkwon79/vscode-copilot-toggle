@@ -1,0 +1,54 @@
+{
+  "name": "vscode-copilot-toggle",
+  "displayName": "Copilot Toggle (clipboard-safe)",
+  "description": "Statusbar button and command to toggle GitHub Copilot; clears clipboard before enabling.",
+  "version": "0.1.0",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "activationEvents": [
+    "*"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "copilotToggle.toggle",
+        "title": "Toggle Copilot (clipboard-safe)"
+      }
+    ],
+    "configuration": {
+      "type": "object",
+      "title": "Copilot Toggle",
+      "properties": {
+        "copilotToggle.clipboardClearCommand": {
+          "type": "string",
+          "default": "",
+          "description": "Shell command to clear the clipboard before enabling Copilot. If empty, extension uses platform-aware default."
+        },
+        "copilotToggle.clearTimeoutMs": {
+          "type": "number",
+          "default": 2000,
+          "description": "Timeout in milliseconds to wait for the clipboard-clear command to finish."
+        }
+      }
+    },
+    "keybindings": [
+      {
+        "command": "copilotToggle.toggle",
+        "key": "ctrl+alt+/",
+        "when": "editorTextFocus"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -w -p ./"
+  },
+  "devDependencies": {
+    "typescript": "^5.3.0",
+    "@types/vscode": "^1.85.0",
+    "@types/node": "^20.0.0"
+  }
+}

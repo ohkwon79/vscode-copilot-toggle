@@ -1,0 +1,13 @@
+[
+  {
+    "key": "ctrl+alt+g",
+    "command": "workbench.extensions.action.disableExtension",
+    "args": "GitHub.copilot",
+    "when": "editorTextFocus"
+  },
+  {
+    "key": "ctrl+alt+shift+g",
+    "command": "copilotToggle.toggle",
+    "when": "editorTextFocus"
+  }
+]
